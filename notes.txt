@@ -1,0 +1,68 @@
+methods used in service and daos
+UserDAO:
+save()- insert a new user
+existsByEmail()- check whether an email existsByEmail
+findByEmail()- finding a user using email
+findById()- find a user by their id 
+updatePassword()- updating password 
+updateUsername()- updating username 
+findAllExcept()- retrive all users except the user whose id is provided
+findOne()- for email and id
+
+FileDAO:
+save()- insert a new file 
+findByUserId()- displaying list of files for a user 
+findByFolderIdAndUserId()- getting files from a selected folder 
+findByUploadIdAndUserId()- for downloading
+deleteByUploadIdAndUserId()- delete 
+getUsage()- sum of file size, number of files uploaded 
+
+ShareDAO:
+save()- insert a new share object
+existsFile()- checks if that file has already been shared 
+existsFolder()- checks if that folder has already been shared
+findReceived()- all received files 
+findSent()- all shared files
+findReceivedById-individual shares by share id-downloading 
+deleteByIdAndOwner()- remove a share id owned
+deleteForFolder()- delete folder
+
+UserService
+registerUser()- regsitering user 
+loginUser()- logging in user 
+listOtherUsers()- listing the other users(share dropdown)
+getUser()- getting a user 
+updateUsername()- updating a username 
+changePassword()-changing password 
+
+FileService
+getUsage()- usage of memory 
+getUserFiles()-getting user files
+uploadToLocation()- uploading to a location inside a folder 
+store()- handles validation, and insertion into database
+safePath()-validating folder paths 
+userDirectory()-storage directory belonging to tht user 
+deleteFolder()-deleting a folder 
+removeEmptyParents()-deleting folders without a file 
+downloadFile()- downloading file 
+downloadFolderAsZip()-downlaoding as a zip 
+getDriveItems()- displaying as drive items
+buildFolderItem()-building an item in a folder
+buildFolderRows()- building a folder row
+keyOf()-unique folder key using folderid and directory path 
+trailOf()- readable folder path using /
+relativePathOf()- handling \ and /
+rootName()- first folder name from th path 
+folderNameOf()-root fodler name 
+innerPath()- extracts the path after rrooot
+shareableFolderName()- returns the foldersshared 
+filesUnder()- fetches files in a folder
+
+ShareService()
+shareFile()-sharing a file 
+checkRecipient()- checking recepient
+shareFolder()-sharing folder 
+received()- find received files 
+sent()- find sent files 
+findReceived()- by id finding the files 
+revoke()-deleting tht file
